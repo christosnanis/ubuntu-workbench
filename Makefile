@@ -49,7 +49,7 @@ clean:
 
 install:
 	@sudo -n apt-get install $(.DEFAULT_PACKAGES)
-	@$(MAKE) _info
+	@$(MAKE) info
 
 dbg: clean
 	@$(CMAKE_CMD) -DCMAKE_BUILD_TYPE=Debug \
