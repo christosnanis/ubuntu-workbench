@@ -8,7 +8,7 @@ Adapted from: **github.com/SkillPanel/devskiller-sample-cmake-calculator**
 
 #### To install the requirements of this skeleton project, you'd need to have Ubuntu Linux with GNU MAKE
 ```bash
-make install
+sudo make install
 make
 ```
 
