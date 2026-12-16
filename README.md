@@ -56,6 +56,6 @@ make check_mem
 
 ### Distribute
 ```bash
-# this removes the test build
-make distribute
+# this removes the test build and saves the app file in root proj dir
+make distrib_rel
 ```
