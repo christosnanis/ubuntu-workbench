@@ -1,5 +1,5 @@
-#ifndef CPP_WORKBENCH_CALCULATOR_H_
-#define CPP_WORKBENCH_CALCULATOR_H_
+# ifndef UBUNTU_WORKBENCH_CALCULATOR_H_
+# define UBUNTU_WORKBENCH_CALCULATOR_H_
 
 class Calculator {
     public:
@@ -9,4 +9,4 @@ class Calculator {
         double Divide(double lhs, double rhs);
 };
 
-#endif // CPP_WORKBENCH_CALCULATOR_H_
+# endif // UBUNTU_WORKBENCH_CALCULATOR_H_
