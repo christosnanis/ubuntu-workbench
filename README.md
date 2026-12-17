@@ -27,7 +27,6 @@ make rel
 ```
 
 Tested for Ubuntu 26.04.1 LTS (resolute) with:
-
 > - **gcc / g++**: 15.2.0-16ubuntu1
 > - **CMake**:     4.2.3
 > - **GDB**:       17.1-2ubuntu1
@@ -36,21 +35,26 @@ Tested for Ubuntu 26.04.1 LTS (resolute) with:
 > - **GTest**:     1.17.0-1build1
 > - **boost**:     1.90.0-6ubuntu1
 
-Also available:
-- ASan + UBSan for Memory errors and undefined behavior
-- TSan for Thread safety and data races
+#### Also available (via config.mk):
+- (ASan + UBSan) for memory errors and undefined behavior
+- (TSan) for thread safety and data races
+
+##### Enable by toggling any of the variables below to ON:
+- CMAKE_ASAN_ENABLED
+- CMAKE_UBSAN_ENABLED
+- CMAKE_TSAN_ENABLED
 
 ### Diagnostics
 ```bash
 # run tests for app debug builds
-# (applies to all kind of builds)
+# (applies to all build types)
 make testing
 
 # you can run gdb for debug builds
 make check_nonrel
 
 # you can also run valgrind to find memory leaks
-# (applies to all kind of builds)
+# (applies to all build types)
 make check_mem
 ```
 
