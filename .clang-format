@@ -1,0 +1,26 @@
+# .clang-format
+
+BasedOnStyle: WebKit
+AlignTrailingComments: true
+Standard: Cpp11
+
+IndentWidth: 4
+TabWidth: 4
+
+UseTab: ForIndentation
+AlignConsecutiveMacros: true
+AlignConsecutiveDeclarations: true
+
+PointerAlignment: Right
+AlignConsecutiveAssignments: true
+AlignAfterOpenBracket: Align
+
+BreakBeforeBraces: Custom
+BraceWrapping:
+  BeforeElse: true
+SpaceBeforeAssignmentOperators: true
+SortIncludes: false
+
+BreakStringLiterals: false
+SpaceAfterCStyleCast: true
+AllowAllParametersOfDeclarationOnNextLine: false

@@ -72,4 +72,14 @@ make time_rel
 1. Added a .vscode/settings.json for editor styling
 2. Added a .clang-format file for auto-formatting
 	- Install clang and/or clang-format via system package manager.
-	- Install a VSCode implementation (e.g. xaver clang-format extension from ms store) and uncomment relevant lines in settings.json.
+	- Install a VSCode implementation (e.g. xaver clang-format extension from ms store) and add the following lines in settings.json just below the first "editor.*" clauses:
+	```bash
+	"[c]": {
+  		"editor.defaultFormatter": "xaver.clang-format",
+        	"editor.formatOnSave": true
+  	       },
+  	"[cpp]": {
+		"editor.defaultFormatter": "xaver.clang-format",
+        	"editor.formatOnSave": true
+		},
+	```
