@@ -1,18 +1,26 @@
 Adapted from: **github.com/SkillPanel/devskiller-sample-cmake-calculator**
 
-> - Assumes installed Ubuntu.
+> - Assumes installed Ubuntu with GNU MAKE.
 > - Debug builds for testing include debugging symbols for debugging with gdb and google test integrations for running the tests.
 > - Release builds for app don't include symbols and are optimized.
 > - Google Test fixtures are defined by TEST_F or TEST in test/ .
 > - For releases, a main C++ file is used as an example.
 
-#### To install the requirements of this skeleton project, you'd need to have Ubuntu Linux with GNU MAKE
+#### Install the requirements of this skeleton project
 ```bash
 sudo make install
-make
 ```
-
 #### If you see versions for all tools and there's no error, you're good to go!
+
+Tested for Ubuntu 26.04.1 LTS (resolute) with:
+
+> - **gcc / g++**: 15.2.0-16ubuntu1
+> - **CMake**:     4.2.3
+> - **GDB**:       17.1-2ubuntu1
+> - **Valgrind**:  3.26.0
+> - **CTest**:     4.2.3
+> - **GTest**:     1.17.0-1build1
+> - **boost**:     1.90.0-6ubuntu1
 
 ### To build your C++ project from scratch:
 ```bash
@@ -23,43 +31,39 @@ make dbg
 make dbg_opt
 
 # release build (optimized) + testing
+# (yields 'rel' executable on root dir of project)
 make rel
 ```
 
-Tested for Ubuntu 26.04.1 LTS (resolute) with:
-> - **gcc / g++**: 15.2.0-16ubuntu1
-> - **CMake**:     4.2.3
-> - **GDB**:       17.1-2ubuntu1
-> - **Valgrind**:  3.26.0
-> - **CTest**:     4.2.3
-> - **GTest**:     1.17.0-1build1
-> - **boost**:     1.90.0-6ubuntu1
-
-#### Also available (via config.mk):
-- (ASan + UBSan) for memory errors and undefined behavior
-- (TSan) for thread safety and data races
-
-##### Enable by toggling any of the variables below to ON:
-- CMAKE_ASAN_ENABLED
-- CMAKE_UBSAN_ENABLED
-- CMAKE_TSAN_ENABLED
-
-### Diagnostics
+### Diagnostics tool integrations for builds
 ```bash
-# run tests for app debug builds
-# (applies to all build types)
-make testing
+# run GoogleTest test fixtures
+make tests
 
-# you can run gdb for debug builds
+# find memory leaks with valgrind
+make memcheck target=testing
+make memcheck target=app
+
+# troubleshoot runtime bugs for debug builds with gdb
 make check_nonrel
-
-# you can also run valgrind to find memory leaks
-# (applies to all build types)
-make check_mem
 ```
 
-### Distribute
+You can also enable the following variables in **utils/config.mk** for builds:
+```
+CMAKE_ASAN_ENABLED=ON
+CMAKE_UBSAN_ENABLED=ON
+CMAKE_TSAN_ENABLED=OFF
+```
+- The exact settings above enable both **ASan** + **UBSan** in the debug build to check for memory errors and undefined behavior.
+- The default settings disable all ASAN, UBSAN, TSAN.
+- You can alternatively enable **TSan** for reasons of thread safety and data races.
+
+### To distribute app release
 ```bash
-# this removes the test build and saves the app file in root proj dir
 make distrib_rel
+```
+
+### Make a timed run for release
+```bash
+make time_rel
 ```

@@ -36,14 +36,14 @@ cmake_minimum_required(VERSION ${CMAKE_PREF_VER})
 project(project)
 
 # include code sources and test sources
-include(${CMAKE_PREF_DIR}/cmake/Standards.cmake)
+include(${CMAKE_PREF_DIR}/utils/cmake/Standards.cmake)
 set_standards(${CMAKE_CSTANDARD_VER}
               ${CMAKE_CXXSTANDARD_VER}
               ${CMAKE_CXXSTANDARD_REQUIRED})
 
 # but you can either config ASAN + UBSAN or TSAN, if any at all
 # arguments are in the order given above, values can be "OFF" or "ON"
-include(${CMAKE_PREF_DIR}/cmake/Sanitizers.cmake)
+include(${CMAKE_PREF_DIR}/utils/cmake/Sanitizers.cmake)
 config_sanitizers(${CMAKE_ASAN_ENABLED}
                   ${CMAKE_UBSAN_ENABLED}
                   ${CMAKE_TSAN_ENABLED})
@@ -70,7 +70,7 @@ if (DEFINED CMAKE_CPP_BOOST_DEPS)
 endif()
 
 # app-side linkage and executable (no testing)
-add_executable(app ${CODE_SOURCES} "./${CMAKE_APPMAIN}")
+add_executable(app ${CODE_SOURCES} ${CMAKE_APPMAIN})
 target_compile_features(app PRIVATE "cxx_std_${CMAKE_CXXSTANDARD_VER}")
 set_target_properties(app PROPERTIES CXX_EXTENSIONS ${CMAKE_CXXSTANDARD_REQUIRED})
 target_link_libraries(app PRIVATE ${CMAKE_CPP_LINK_LIBS})
