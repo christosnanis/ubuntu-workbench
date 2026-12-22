@@ -2,7 +2,7 @@
 #include <limits>
 
 #include "gtest/gtest.h"
-#include "../src/libA/Calculator.h"
+#include "../src/libCalc/Calculator.h"
 
 class CalculatorTest : public ::testing::Test {
 protected:
