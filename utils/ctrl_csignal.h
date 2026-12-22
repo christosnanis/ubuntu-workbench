@@ -1,4 +1,8 @@
-#include <csignal>
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#include <signal.h>
 
 volatile bool    got_ctrl_c;
 struct sigaction main_sa;
@@ -25,3 +29,7 @@ void ctrl_csignal_handler(int signal) {
 		got_ctrl_c = true;
 	}
 }
+
+#ifdef __cplusplus
+}
+#endif
