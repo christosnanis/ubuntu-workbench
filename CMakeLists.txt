@@ -33,7 +33,7 @@ message(STATUS "CMake CXX Libs to Link:      ${CMAKE_CPP_LINK_LIBS}       ")
 message(STATUS "CMake App Main:              ${CMAKE_APPMAIN}             ")
 
 cmake_minimum_required(VERSION ${CMAKE_PREF_VER})
-project(project)
+project(project LANGUAGES C CXX)
 
 # include code sources and test sources
 include(${CMAKE_PREF_DIR}/utils/cmake/Standards.cmake)
@@ -52,8 +52,6 @@ config_sanitizers(${CMAKE_ASAN_ENABLED}
 enable_testing()
 find_package(GTest REQUIRED)
 include_directories(${GTEST_INCLUDE_DIRS})
-
-aux_source_directory(src CODE_SOURCES)
 aux_source_directory(test TEST_SOURCES)
 
 # C++ system packages
@@ -68,6 +66,13 @@ if (DEFINED CMAKE_CPP_BOOST_DEPS)
     find_package(Boost REQUIRED COMPONENTS ${CMAKE_CPP_BOOST_DEPS})
     include_directories(${Boost_INCLUDE_DIRS})
 endif()
+
+set(CODE_SOURCES)
+file(GLOB SOURCE_DIRS LIST_DIRECTORIES true "${CMAKE_CURRENT_SOURCE_DIR}/src/*")
+foreach(SOURCE_DIR ${SOURCE_DIRS})
+    file(GLOB_RECURSE SOURCE_DIR_SOURCES CONFIGURE_DEPENDS "${SOURCE_DIR}/*")
+    list(APPEND CODE_SOURCES ${SOURCE_DIR_SOURCES})
+endforeach()
 
 # app-side linkage and executable (no testing)
 add_executable(app ${CODE_SOURCES} ${CMAKE_APPMAIN})

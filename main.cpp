@@ -12,7 +12,7 @@
 // # include <boost/beast.hpp>
 // # include <boost/asio.hpp>
 
-#include "src/Calculator.h"
+#include "src/libA/Calculator.h"
 #include "utils/ctrl_csignal.h"
 
 int main(int argc, char *argv[]) {
@@ -25,7 +25,7 @@ int main(int argc, char *argv[]) {
 		std::cout << "Calculator answer is: " << calculator.Subtract(44, 2) << std::endl;
 
 		// user input loop until Ctrl + C
-		int input { };
+		int input {};
 		while (!(gotctrl_csignal())) {
 			if (std::cin >> input) {
 				std::cout << input * 3 << std::endl;
