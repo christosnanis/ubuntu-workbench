@@ -79,7 +79,6 @@ add_executable(app ${CODE_SOURCES} ${CMAKE_APPMAIN})
 target_compile_features(app PRIVATE "cxx_std_${CMAKE_CXXSTANDARD_VER}")
 set_target_properties(app PROPERTIES CXX_EXTENSIONS ${CMAKE_CXXSTANDARD_REQUIRED})
 target_link_libraries(app PRIVATE ${CMAKE_CPP_LINK_LIBS})
-target_link_sanitizers(app)
 
 # test-side linkage and executable
 add_executable(testing ${CODE_SOURCES} ${TEST_SOURCES})
